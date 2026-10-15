@@ -1,16 +1,16 @@
-# MARK XXXIX - Quick Start Guide
+# JarvisPocho - Quick Start Guide
 
 ## Run JARVIS
 
 ```bash
-cd ~/Projects/Mark-XXXIX
+cd ~/Projects/JarvisPocho
 ./run.sh
 ```
 
 ## Run with Clap Listener (2 claps to launch)
 
 ```bash
-cd ~/Projects/Mark-XXXIX
+cd ~/Projects/JarvisPocho
 ./start-clap-listener.sh
 ```
 
@@ -32,7 +32,7 @@ pkill -9 -f "main.py" 2>/dev/null
 ## Project Location
 
 ```
-~/Projects/Mark-XXXIX/
+~/Projects/JarvisPocho/
 ├── run.sh                  # Main launcher
 ├── start-clap-listener.sh   # Background clap listener
 ├── clap_listener_loop.sh   # Auto-restart loop

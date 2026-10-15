@@ -9,7 +9,8 @@ try:
     pyautogui.FAILSAFE = True
     pyautogui.PAUSE    = 0.06
     _PYAUTOGUI = True
-except ImportError:
+except Exception:
+    # Xlib/XauthError en Wayland sin XWayland, o ImportError
     _PYAUTOGUI = False
 
 try:

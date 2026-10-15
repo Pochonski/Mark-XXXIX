@@ -9,7 +9,13 @@ from pathlib import Path
 from datetime import datetime
 from urllib.parse import quote_plus
 
-import pyautogui
+try:
+    import pyautogui
+    _PYAUTOGUI = True
+except Exception:
+    # Xlib/XauthError en Wayland sin XWayland, o ImportError
+    pyautogui = None
+    _PYAUTOGUI = False
 import numpy as np
 
 try:

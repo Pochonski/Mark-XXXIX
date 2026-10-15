@@ -221,7 +221,7 @@ Removed broken terminal alias. Terminal is now launched via `SUPER+RETURN` throu
 ### Prerequisites
 
 - **OS**: Arch Linux with Hyprland (Omarchy) — also supports Windows and macOS
-- **Python**: 3.11 or 3.14
+- **Python**: 3.12 recomendado (3.11 o 3.14 también sirven)
 - **Microphone**: Required for voice input and clap detection
 - **Speaker**: Required for audio output
 - **API Key**: Free [Gemini API key](https://aistudio.google.com/apikey)
@@ -236,18 +236,22 @@ cd JarvisPocho
 ### Step 2: Install Dependencies
 
 ```bash
-# Create virtual environment
-python -m venv .venv
-source .venv/bin/activate
+# Opción rápida (recomendada): wizard crea .venv con uv, instala todo
+python3 setup.py
+
+# --- o manual: ---
+# Create virtual environment (uv, no requiere pip del sistema)
+~/.local/bin/uv venv .venv --python 3.12
 
 # Install Python packages
-pip install -r requirements.txt
+~/.local/bin/uv pip install --python .venv/bin/python -r requirements.txt
 
 # Install Playwright browsers
-playwright install
+.venv/bin/python -m playwright install chromium
 
-# Install system packages (Arch Linux)
-sudo pacman -S wtype wl-clipboard gst-libav gst-plugins-base
+# Install system packages (Arch Linux, requiere sudo)
+sudo pacman -S --needed wtype wl-clipboard gst-libav gst-plugins-base \
+  wmctrl xdotool scrot gnome-screenshot xclip
 ```
 
 ### Step 3: Configure API Key

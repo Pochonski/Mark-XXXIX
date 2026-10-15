@@ -1,11 +1,11 @@
-# MARK XXXIX - Requirements
+# JarvisPocho - Requirements
 
 ## System
 
 - **OS**: Linux (Arch Linux with Hyprland tested)
-- **Python**: 3.11 or 3.14
+- **Python**: 3.12 recomendado (3.11 o 3.14 también sirven)
 - **Desktop**: Hyprland / Wayland
-- **Display**: :1
+- **Display**: :0 (`run.sh` lo fija + `QT_QPA_PLATFORM=xcb`)
 
 ## Python Packages
 
@@ -36,8 +36,8 @@ Core dependencies (install via `pip install -r requirements.txt`):
 For full functionality:
 
 ```bash
-# Audio/Video
-sudo pacman -S gst-libav gst-plugins-base  # GStreamer for audio
+# Wayland input (obligatorio para typing en Hyprland) + clipboard + audio
+sudo pacman -S --needed wtype wl-clipboard gst-libav gst-plugins-base
 
 # Screen capture
 sudo pacman -S scrot gnome-screenshot     # Screenshot tools
@@ -54,10 +54,9 @@ sudo pacman -S xclip xdotool               # Clipboard/X11 utils
 Set automatically by `run.sh` and `start-clap-listener.sh`:
 
 ```bash
-export DISPLAY=:1
-export WAYLAND_DISPLAY=wayland-1
-export XDG_RUNTIME_DIR=/run/user/1000
-export QT_QPA_PLATFORM=wayland
+export DISPLAY="${DISPLAY:-:0}"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+export QT_QPA_PLATFORM=xcb
 export XDG_DESKTOP_DIR=$HOME/Desktop
 export XDG_DOWNLOAD_DIR=$HOME/Downloads
 export XDG_DOCUMENTS_DIR=$HOME/Documents
@@ -93,10 +92,12 @@ systemctl --user start mark-xxxix-clap
 ## Quick Install
 
 ```bash
-cd ~/Projects/Mark-XXXIX
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+cd ~/Projects/JarvisPocho
+python3 setup.py   # crea .venv (uv), instala deps + chromium, verifica api_keys
+# --- o manual: ---
+~/.local/bin/uv venv .venv --python 3.12
+~/.local/bin/uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -m playwright install chromium
 ```
 
 ## Port Conflicts

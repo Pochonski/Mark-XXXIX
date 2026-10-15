@@ -1,25 +1,25 @@
-﻿sounddevice
+﻿# JarvisPocho — Linux (Arch/Hyprland) requirements
+# Python 3.12 recomendado (venv creado con uv). Probado con 3.12.14.
+# NOTA: google-generativeai se mantiene (lo usan agent/*, file_processor, desktop, youtube_video).
+# pygetwindow es opcional y solo-Windows: se importa con try/except en game_updater.py,
+# por eso NO va aquí (pip lo rechaza en Linux).
+
+sounddevice
 google-genai
 google-generativeai
-pillow
+Pillow
 requests
 beautifulsoup4
 duckduckgo-search
-playwright          
+playwright
 pyautogui
 pyperclip
-pygetwindow       
 opencv-python
 numpy
 mss
-Pillow
 psutil
-comtypes
-pycaw               
-win10toast          
 send2trash
 youtube-transcript-api
-pywinauto
 python-pptx
 pyqt6
 openai
